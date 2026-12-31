@@ -47,6 +47,27 @@
     </form>
     <div class="login-foot">Member accounts are created and approved by the Financial Secretary. If your access has not yet been activated, contact the Secretary.</div>
   </div>
+
+</div>
+
+<div id="invitePanel" class="login-screen hidden">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-mark">UK</div>
+      <div><div class="brand-title">UMUOGBUALU KINDRED</div><div class="brand-sub">Financial Transparency & Dues Management</div></div>
+    </div>
+    <div class="eyebrow">Member invitation</div>
+    <h1>Set your password.</h1>
+    <p>Your email invitation has been confirmed. Create a password to finish setting up your account.</p>
+    <div id="inviteEmail" class="notice"></div>
+    <form id="invitePasswordForm">
+      <div class="field"><label for="invitePassword">Create password</label><input id="invitePassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"></div>
+      <div class="field"><label for="invitePasswordConfirm">Confirm password</label><input id="invitePasswordConfirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Enter the same password again"></div>
+      <button class="primary full" id="invitePasswordButton" type="submit">Save password and continue</button>
+      <div id="inviteError" class="small" style="color:#b42318;margin-top:12px"></div>
+    </form>
+    <div class="login-foot">Your portal access will be available after the Financial Secretary links your account to your kindred member record and approves it.</div>
+  </div>
 </div>
 
 <div id="pendingPanel" class="pending-wrap hidden">
@@ -144,13 +165,42 @@ function toast(msg,ok){
  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},3400);
 }
 function showPanel(id){
- ['loginPanel','pendingPanel','appShell'].forEach(function(x){document.getElementById(x).classList.toggle('hidden',x!==id);});
+ ['loginPanel','invitePanel','pendingPanel','appShell'].forEach(function(x){document.getElementById(x).classList.toggle('hidden',x!==id);});
 }
 async function authFetch(path,body){
  const res=await fetch(authURL+path,{method:'POST',headers:{apikey:PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
  const raw=await res.text();let data={};try{data=raw?JSON.parse(raw):{};}catch(_){}
  if(!res.ok)throw new Error(data.msg||data.message||data.error_description||'Authentication failed.');
  return data;
+}
+async function finishInvitedPassword(password){
+ const res=await fetch(authURL+'/user',{method:'PUT',headers:{apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({password:password})});
+ const raw=await res.text();let data={};try{data=raw?JSON.parse(raw):{};}catch(_){}
+ if(!res.ok)throw new Error(data.msg||data.message||data.error_description||'Your password could not be saved.');
+ session.user=data.user||session.user;
+ saveSession();
+}
+async function checkInviteRedirect(){
+ const fragment=window.location.hash?window.location.hash.slice(1):'';
+ if(!fragment)return false;
+ const params=new URLSearchParams(fragment);
+ const accessToken=params.get('access_token');
+ const flowType=params.get('type');
+ if(params.get('error')){
+  const message=params.get('error_description')||params.get('error_code')||'The invitation link could not be confirmed.';
+  showPanel('loginPanel');
+  document.getElementById('loginError').textContent=message+' Please ask the Financial Secretary to send a new invitation.';
+  return true;
+ }
+ if(flowType!=='invite'||!accessToken)return false;
+ session={access_token:accessToken,refresh_token:params.get('refresh_token')||'',expires_at:Date.now()+(Number(params.get('expires_in')||3600)*1000),user:null};
+ const res=await fetch(authURL+'/user',{headers:{apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+session.access_token}});
+ const raw=await res.text();let data={};try{data=raw?JSON.parse(raw):{};}catch(_){}
+ if(!res.ok)throw new Error(data.msg||data.message||'This invitation link is invalid or has expired. Ask for a new invitation.');
+ session.user=data;saveSession();
+ document.getElementById('inviteEmail').textContent=data.email||'Invitation confirmed';
+ showPanel('invitePanel');
+ return true;
 }
 async function rest(path,method,body){
  if(!session||!session.access_token)throw new Error('Your session has expired. Please sign in again.');
@@ -692,10 +742,26 @@ document.getElementById('loginForm').addEventListener('submit',async function(e)
   session={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+((data.expires_in||3600)*1000),user:data.user};saveSession();await afterLogin();
  }catch(ex){err.textContent=ex.message;btn.disabled=false;btn.textContent='Sign in securely';}
 });
+document.getElementById('invitePasswordForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const btn=document.getElementById('invitePasswordButton'),err=document.getElementById('inviteError');
+ const password=document.getElementById('invitePassword').value;
+ const confirm=document.getElementById('invitePasswordConfirm').value;
+ err.textContent='';
+ if(password.length<8){err.textContent='Use at least 8 characters for your password.';return;}
+ if(password!==confirm){err.textContent='The two passwords do not match.';return;}
+ btn.disabled=true;btn.textContent='Saving password…';
+ try{
+  await finishInvitedPassword(password);
+  window.history.replaceState({},document.title,window.location.pathname+window.location.search);
+  await afterLogin();
+ }catch(ex){err.textContent=ex.message;btn.disabled=false;btn.textContent='Save password and continue';}
+});
 document.getElementById('signOutButton').onclick=signOut;document.getElementById('pendingSignOut').onclick=signOut;
 document.getElementById('mobileMenu').onclick=function(){document.getElementById('sidebar').classList.toggle('open');};
 
 (async function boot(){
+ try{if(await checkInviteRedirect())return;}catch(e){showPanel('loginPanel');document.getElementById('loginError').textContent=e.message;return;}
  const ok=await ensureSession();
  if(ok){
   try{await afterLogin();}catch(e){session=null;sessionStorage.removeItem(AUTH_KEY);showPanel('loginPanel');document.getElementById('loginError').textContent=e.message;}
