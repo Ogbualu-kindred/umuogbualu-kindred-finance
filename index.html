@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10283f">
+<meta name="robots" content="noindex,nofollow">
+<title>Umuogbualu Kindred | Finance Portal</title>
+<style>
+:root{--navy:#10283f;--navy2:#183b57;--teal:#0f766e;--gold:#c79b46;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--paper:#f5f7fa;--white:#fff;--green:#137a52;--red:#b42318;--amber:#a16207;--shadow:0 14px 38px rgba(16,40,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.mono{font-variant-numeric:tabular-nums}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,var(--gold),#efd9a4);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:17px;letter-spacing:-1px}.brand-title{font-weight:800;letter-spacing:.06em;font-size:13px}.brand-sub{font-size:11px;color:#c7d4df;margin-top:3px}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 15%,#234c67 0,#10283f 46%,#091b2b 100%)}.login-card{width:min(100%,440px);background:white;border-radius:22px;padding:34px;box-shadow:0 30px 90px #06132166}.login-card .brand{margin-bottom:30px}.login-card .brand-title{color:var(--navy);font-size:14px}.login-card .brand-sub{color:var(--muted)}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);font-weight:800}.login-card h1{font-size:27px;color:var(--navy);margin:9px 0}.login-card p{color:var(--muted);font-size:14px;line-height:1.55}.field{display:flex;flex-direction:column;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:700;color:#475569}.field input,.field select,.field textarea{border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;background:white;color:var(--ink);width:100%;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0f766e1a}.field textarea{min-height:75px;resize:vertical}.primary{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:750}.primary:hover{filter:brightness(.95)}.secondary{background:#eef3f6;color:var(--navy);border:1px solid #d8e1e8;border-radius:10px;padding:10px 14px;font-weight:700}.danger{background:#fff1f0;color:var(--red);border:1px solid #f5c6c2;border-radius:9px;padding:8px 11px;font-weight:700}.full{width:100%}.login-foot{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:11px;line-height:1.55}
+.pending-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--paper)}.pending-card{width:min(100%,520px);background:white;border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:var(--shadow)}
+.app-shell{min-height:100vh;display:flex}.sidebar{width:258px;background:var(--navy);color:white;display:flex;flex-direction:column;padding:22px 14px;flex-shrink:0}.side-brand{padding:0 9px 22px;border-bottom:1px solid #ffffff22}.nav-label{color:#92a8ba;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:22px 12px 8px}.nav{display:flex;flex-direction:column;gap:4px;overflow:auto}.nav button{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:10px;padding:11px 12px;background:transparent;color:#d5e0e9;font-size:13px;font-weight:650}.nav button:hover{background:#ffffff13}.nav button.active{background:#ffffff1c;color:white;box-shadow:inset 3px 0 0 var(--gold)}.nav-icon{width:18px;text-align:center;color:#d6b978}.side-bottom{margin-top:auto;padding:16px 10px 0;border-top:1px solid #ffffff22;color:#aabac7;font-size:11px;line-height:1.5}
+.main{min-width:0;flex:1;display:flex;flex-direction:column}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:15px}.top-title{font-size:17px;font-weight:800;color:var(--navy)}.top-meta{display:flex;align-items:center;gap:14px}.user-meta{text-align:right;font-size:12px}.user-meta strong{display:block;color:var(--navy);font-size:12px}.user-meta span{color:var(--muted)}.content{padding:28px 30px 42px;max-width:1500px;width:100%;margin:0 auto}.mobile-menu{display:none;background:#eef3f6;border:0;border-radius:9px;padding:9px 11px;color:var(--navy)}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}.page-head h1{margin:0;color:var(--navy);font-size:24px;letter-spacing:-.025em}.page-head p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.metric{background:white;border:1px solid var(--line);border-radius:15px;padding:17px 18px;box-shadow:0 3px 12px #10283f08}.metric-label{font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:800;color:var(--muted)}.metric-value{font-size:24px;font-weight:850;letter-spacing:-.035em;color:var(--navy);margin-top:8px}.metric-note{font-size:11px;color:var(--muted);margin-top:5px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #10283f08;margin-bottom:18px;overflow:hidden}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 19px;border-bottom:1px solid var(--line)}.panel-head h3{font-size:14px;color:var(--navy);margin:0}.panel-body{padding:18px 19px}.panel-actions{display:flex;gap:8px;flex-wrap:wrap}
+.table-wrap{width:100%;overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px;font-size:12px}th{background:#f8fafc;color:#64748b;text-transform:uppercase;letter-spacing:.08em;font-size:10px;text-align:left;font-weight:800;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:12px;border-bottom:1px solid #edf1f5;vertical-align:middle}tbody tr:hover{background:#fbfcfe}td strong{color:var(--navy)}.amount{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}.status{display:inline-flex;align-items:center;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:800;white-space:nowrap}.status.paid,.status.redeemed,.status.active{background:#e7f6ef;color:var(--green)}.status.unpaid,.status.outstanding,.status.inactive{background:#fff0ee;color:var(--red)}.status.part,.status.pending{background:#fff6df;color:var(--amber)}.status.neutral{background:#edf2f6;color:#475569}.action-btn{border:1px solid #d8e1e8;background:white;border-radius:8px;padding:6px 9px;color:var(--navy);font-size:11px;font-weight:750}.action-btn:hover{border-color:var(--teal);color:var(--teal)}
+.grid-note{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 14px;color:var(--muted);font-size:11px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.due-cell{min-width:110px;text-align:center}.due-cell button{border:0;border-radius:8px;padding:7px 8px;width:100%;font-size:10px;font-weight:800}.due-cell .paid{background:#e7f6ef;color:var(--green)}.due-cell .part{background:#fff6df;color:var(--amber)}.due-cell .unpaid{background:#fff0ee;color:var(--red)}.due-cell .pending{background:#e9f2ff;color:#25589b}.due-cell .nottracked{background:#f1f5f9;color:#94a3b8;cursor:default}
+.filters{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.filters .field{min-width:180px;margin:0}
+.notice{background:#f0f7f6;border:1px solid #c9e4df;color:#315d59;border-radius:11px;padding:12px 14px;font-size:12px;line-height:1.5;margin-bottom:15px}.warn-notice{background:#fff8e8;border-color:#f4dda7;color:#855a17}
+.modal-backdrop{position:fixed;inset:0;background:#10283fa8;display:grid;place-items:center;padding:18px;z-index:20}.modal-card{background:white;width:min(100%,620px);max-height:90vh;overflow:auto;border-radius:18px;box-shadow:0 30px 90px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;border-bottom:1px solid var(--line)}.modal-head h3{margin:0;color:var(--navy);font-size:16px}.modal-body{padding:8px 20px 18px}.modal-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.modal-close{border:0;background:transparent;font-size:22px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.span2{grid-column:1/-1}.checkbox-line{display:flex;align-items:center;gap:9px;margin:14px 0;font-size:12px;color:#334155}.checkbox-line input{width:16px;height:16px}
+.toast{position:fixed;bottom:22px;right:22px;z-index:40;background:var(--navy);color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;max-width:min(92vw,420px);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.loading{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.app-shell{display:block}.sidebar{position:fixed;z-index:30;inset:0 auto 0 0;width:280px;transform:translateX(-100%);transition:transform .22s;box-shadow:20px 0 50px #06132144}.sidebar.open{transform:translateX(0)}.topbar{height:64px;padding:0 15px}.content{padding:20px 14px 34px}.mobile-menu{display:block}.top-title{font-size:15px}.user-meta{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{padding:14px}.metric-value{font-size:20px}.page-head{flex-direction:column}.form-grid{grid-template-columns:1fr}.span2{grid-column:auto}}
+@media(max-width:420px){.cards{grid-template-columns:1fr 1fr}.metric-value{font-size:18px}.login-card{padding:25px}}
+</style>
+</head>
+<body>
+<div id="loginPanel" class="login-screen">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-mark">UK</div>
+      <div><div class="brand-title">UMUOGBUALU KINDRED</div><div class="brand-sub">Financial Transparency & Dues Management</div></div>
+    </div>
+    <div class="eyebrow">Secure member portal</div>
+    <h1>Welcome back.</h1>
+    <p>Sign in to view the kindred’s financial records. Only approved accounts can access the portal.</p>
+    <form id="loginForm">
+      <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="name@example.com"></div>
+      <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+      <button class="primary full" id="loginButton" type="submit">Sign in securely</button>
+      <div id="loginError" class="small" style="color:#b42318;margin-top:12px"></div>
+    </form>
+    <div class="login-foot">Member accounts are created and approved by the Financial Secretary. If your access has not yet been activated, contact the Secretary.</div>
+  </div>
+</div>
+
+<div id="pendingPanel" class="pending-wrap hidden">
+  <div class="pending-card">
+    <div class="brand"><div class="brand-mark">UK</div><div><div class="brand-title" style="color:var(--navy)">UMUOGBUALU KINDRED</div><div class="brand-sub" style="color:var(--muted)">Member access control</div></div></div>
+    <h2 style="color:var(--navy);margin:25px 0 7px">Your account is awaiting approval</h2>
+    <p class="muted" style="line-height:1.6;font-size:14px">Your sign-in is recognised, but the Financial Secretary has not yet linked this account to your kindred member record and activated access.</p>
+    <div id="pendingEmail" class="notice" style="margin-top:18px"></div>
+    <button class="secondary" id="pendingSignOut">Sign out</button>
+  </div>
+</div>
+
+<div id="appShell" class="app-shell hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="side-brand">
+      <div class="brand"><div class="brand-mark">UK</div><div><div class="brand-title">UMUOGBUALU KINDRED</div><div class="brand-sub">Finance Portal</div></div></div>
+    </div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav" id="navItems"></nav>
+    <div class="side-bottom">Secure financial records<br>Access is recorded for accountability.</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="mobileMenu">☰</button><div class="top-title" id="topTitle">Overview</div></div>
+      <div class="top-meta"><div class="user-meta"><strong id="userEmail"></strong><span id="userRole"></span></div><button class="secondary" id="signOutButton">Sign out</button></div>
+    </header>
+    <section id="pageContent" class="content"><div class="loading">Loading your records…</div></section>
+  </main>
+</div>
+<div id="modalRoot"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+(function(){
+const SUPABASE_URL='https://npisadmlnhomljemcqpk.supabase.co';
+const PUBLISHABLE_KEY='sb_publishable_4bEbCt-_14qYQV-xOcJQ5A_skfBGu7h';
+const AUTH_KEY='kindred_finance_session_v1';
+const authURL=SUPABASE_URL+'/auth/v1';
+const restURL=SUPABASE_URL+'/rest/v1/';
+let session=null;
+let profile=null;
+let currentPage='dashboard';
+let membersCache=[];
+let toastTimer=null;
+
+const adminNav=[
+ ['dashboard','Overview','▦'],
+ ['members','Members','♙'],
+ ['dues','Annual Dues Register','₦'],
+ ['statements','Member Statements','▤'],
+ ['levies','Levies','◈'],
+ ['fines','Fines & Penalties','!'],
+ ['pledges','Pledges & Contributions','◇'],
+ ['cash','Income & Expenditure','↕'],
+ ['purse','Kindred Purse','◉'],
+ ['debts','Debts & Liabilities','≋'],
+ ['pending','Pending Transfers','◷'],
+ ['access','Member Account Access','♧'],
+ ['audit','Financial Activity History','⌁'],
+ ['settings','Rates & Year Settings','⚙'],
+ ['reports','Reports','▤']
+];
+const memberNav=[
+ ['dashboard','Overview','▦'],
+ ['members','Members Directory','♙'],
+ ['dues','Annual Dues Register','₦'],
+ ['statements','Member Statements','▤'],
+ ['levies','Levies','◈'],
+ ['fines','Fines & Penalties','!'],
+ ['pledges','Pledges & Contributions','◇'],
+ ['cash','Income & Expenditure','↕'],
+ ['purse','Kindred Purse','◉'],
+ ['debts','Debts & Liabilities','≋'],
+ ['reports','Reports','▤']
+];
+
+function esc(v){
+ return String(v===null||v===undefined?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+}
+function money(v){return '₦'+Number(v||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function shortMoney(v){return '₦'+Number(v||0).toLocaleString('en-NG',{maximumFractionDigits:0});}
+function dateToday(){return new Date().toISOString().slice(0,10);}
+function statusClass(s){
+ const x=String(s||'').toLowerCase();
+ if(x==='paid'||x==='redeemed'||x==='active')return 'paid';
+ if(x==='part-paid'||x==='partly redeemed')return 'part';
+ if(x.indexOf('pending')>=0)return 'pending';
+ if(x==='unpaid'||x==='outstanding'||x==='inactive')return 'unpaid';
+ return 'neutral';
+}
+function badge(s){return '<span class="status '+statusClass(s)+'">'+esc(s||'—')+'</span>';}
+function toast(msg,ok){
+ const el=document.getElementById('toast');el.textContent=msg;el.style.background=ok===false?'#8b1e16':'#10283f';el.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},3400);
+}
+function showPanel(id){
+ ['loginPanel','pendingPanel','appShell'].forEach(function(x){document.getElementById(x).classList.toggle('hidden',x!==id);});
+}
+async function authFetch(path,body){
+ const res=await fetch(authURL+path,{method:'POST',headers:{apikey:PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const raw=await res.text();let data={};try{data=raw?JSON.parse(raw):{};}catch(_){}
+ if(!res.ok)throw new Error(data.msg||data.message||data.error_description||'Authentication failed.');
+ return data;
+}
+async function rest(path,method,body){
+ if(!session||!session.access_token)throw new Error('Your session has expired. Please sign in again.');
+ const headers={apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+session.access_token};
+ const options={method:method||'GET',headers:headers};
+ if(body!==undefined&&body!==null){headers['Content-Type']='application/json';headers['Prefer']='return=representation';options.body=JSON.stringify(body);}
+ const res=await fetch(restURL+path,options);
+ const raw=await res.text();let data=null;try{data=raw?JSON.parse(raw):null;}catch(_){data=raw;}
+ if(!res.ok){
+   const msg=(data&&data.message)||(data&&data.error)||(data&&data.hint)||'The database request could not be completed.';
+   throw new Error(msg);
+ }
+ return data;
+}
+function saveSession(){sessionStorage.setItem(AUTH_KEY,JSON.stringify(session));}
+async function renewSession(){
+ if(!session||!session.refresh_token)return false;
+ const data=await authFetch('/token?grant_type=refresh_token',{refresh_token:session.refresh_token});
+ session.access_token=data.access_token;session.refresh_token=data.refresh_token||session.refresh_token;
+ session.expires_at=Date.now()+((data.expires_in||3600)*1000);session.user=data.user||session.user;saveSession();return true;
+}
+async function ensureSession(){
+ try{
+  const saved=sessionStorage.getItem(AUTH_KEY);if(!saved)return false;
+  session=JSON.parse(saved);
+  if(!session.access_token)return false;
+  if(!session.expires_at||session.expires_at<Date.now()+60000)await renewSession();
+  return true;
+ }catch(e){session=null;sessionStorage.removeItem(AUTH_KEY);return false;}
+}
+async function loadProfile(){
+ const rows=await rest('profiles?select=id,email,role,is_active,member_id&id=eq.'+encodeURIComponent(session.user.id));
+ profile=rows&&rows.length?rows[0]:null;
+ if(!profile)return 'missing';
+ if(!profile.is_active)return 'pending';
+ return 'active';
+}
+async function afterLogin(){
+ const access=await loadProfile();
+ if(access==='pending'){showPanel('pendingPanel');document.getElementById('pendingEmail').textContent=profile.email||session.user.email||'';return;}
+ if(access==='missing'){showPanel('pendingPanel');document.getElementById('pendingEmail').textContent='No member profile is linked to this sign-in. Contact the Financial Secretary.';return;}
+ showPanel('appShell');
+ document.getElementById('userEmail').textContent=session.user.email||profile.email||'';
+ document.getElementById('userRole').textContent=profile.role==='admin'?'Financial Secretary':'Kindred member';
+ renderNav();await go('dashboard');
+}
+async function signOut(){
+ try{await fetch(authURL+'/logout',{method:'POST',headers:{apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+session.access_token}});}catch(_){}
+ session=null;profile=null;sessionStorage.removeItem(AUTH_KEY);showPanel('loginPanel');document.getElementById('loginForm').reset();
+}
+function renderNav(){
+ const admin=profile&&profile.role==='admin';
+ const items=admin?adminNav:memberNav;
+ document.getElementById('navItems').innerHTML=items.map(function(x){
+   return '<button data-page="'+x[0]+'" class="'+(currentPage===x[0]?'active':'')+'"><span class="nav-icon">'+x[2]+'</span><span>'+x[1]+'</span></button>';
+ }).join('');
+}
+async function go(page){
+ currentPage=page;
+ const nav=(profile&&profile.role==='admin'?adminNav:memberNav).find(function(x){return x[0]===page;});
+ if(!nav)return;
+ document.getElementById('topTitle').textContent=nav[1];renderNav();
+ document.getElementById('sidebar').classList.remove('open');
+ const root=document.getElementById('pageContent');root.innerHTML='<div class="loading">Loading records…</div>';
+ try{
+  const map={
+   dashboard:renderDashboard,members:renderMembers,dues:renderDues,statements:renderStatements,
+   levies:renderLevies,fines:renderFines,pledges:renderPledges,cash:renderCash,purse:renderPurse,
+   debts:renderDebts,pending:renderPending,access:renderAccess,audit:renderAudit,settings:renderSettings,reports:renderReports
+  };
+  await map[page]();
+ }catch(e){root.innerHTML='<div class="notice warn-notice">'+esc(e.message)+'</div>';toast(e.message,false);}
+}
+function head(title,subtitle,actions){
+ return '<div class="page-head"><div><h1>'+title+'</h1><p>'+subtitle+'</p></div><div class="panel-actions">'+(actions||'')+'</div></div>';
+}
+function metric(label,value,note){
+ return '<div class="metric"><div class="metric-label">'+label+'</div><div class="metric-value mono">'+value+'</div><div class="metric-note">'+(note||'')+'</div></div>';
+}
+function panel(title,body,actions){
+ return '<div class="panel"><div class="panel-head"><h3>'+title+'</h3><div class="panel-actions">'+(actions||'')+'</div></div><div class="panel-body">'+body+'</div></div>';
+}
+function empty(msg){return '<div class="empty">'+esc(msg)+'</div>';}
+function table(headers,rows){
+ if(!rows||!rows.length)return empty('No records have been entered yet.');
+ return '<div class="table-wrap"><table><thead><tr>'+headers.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+}
+function field(name,label,type,value,extra){
+ let v=value===undefined||value===null?'':value;
+ if(type==='select')return '<div class="field"><label>'+label+'</label><select name="'+name+'" '+(extra&&extra.required===false?'':'required')+'>'+(extra&&extra.options||[]).map(function(o){return '<option value="'+esc(o.value)+'" '+(String(o.value)===String(v)?'selected':'')+'>'+esc(o.label)+'</option>';}).join('')+'</select></div>';
+ if(type==='textarea')return '<div class="field"><label>'+label+'</label><textarea name="'+name+'" '+(extra&&extra.required===false?'':'required')+'>'+esc(v)+'</textarea></div>';
+ if(type==='checkbox')return '<label class="checkbox-line"><input type="checkbox" name="'+name+'" '+(v?'checked':'')+'> '+label+'</label>';
+ return '<div class="field"><label>'+label+'</label><input name="'+name+'" type="'+(type||'text')+'" value="'+esc(v)+'" '+(extra&&extra.required===false?'':'required')+' '+(extra&&extra.step?'step="'+extra.step+'"':'')+' '+(extra&&extra.min!==undefined?'min="'+extra.min+'"':'')+'></div>';
+}
+function selectOptions(rows,valueKey,labelKey,first){
+ return [{value:'',label:first||'Select…'}].concat((rows||[]).map(function(r){return {value:r[valueKey],label:r[labelKey]};}));
+}
+function openModal(title,body,saveLabel,onSave){
+ const root=document.getElementById('modalRoot');
+ root.innerHTML='<div class="modal-backdrop"><form class="modal-card" id="modalForm"><div class="modal-head"><h3>'+title+'</h3><button type="button" class="modal-close" id="modalClose">×</button></div><div class="modal-body">'+body+'</div><div class="modal-foot"><button type="button" class="secondary" id="modalCancel">Cancel</button><button type="submit" class="primary" id="modalSave">'+(saveLabel||'Save record')+'</button></div></form></div>';
+ document.getElementById('modalClose').onclick=closeModal;document.getElementById('modalCancel').onclick=closeModal;
+ document.getElementById('modalForm').onsubmit=async function(e){
+  e.preventDefault();const button=document.getElementById('modalSave');button.disabled=true;button.textContent='Saving…';
+  try{await onSave(new FormData(e.currentTarget));closeModal();toast('Record saved successfully.');await go(currentPage);}
+  catch(err){toast(err.message,false);button.disabled=false;button.textContent=saveLabel||'Save record';}
+ };
+}
+function closeModal(){document.getElementById('modalRoot').innerHTML='';}
+function fval(fd,key){return String(fd.get(key)||'').trim();}
+function isAdmin(){return profile&&profile.role==='admin';}
+async function getMembers(){
+ if(!membersCache.length)membersCache=await rest('members?select=id,full_name,category,year_joined,dues_tracking_start_year,arrears_start_year,arrears_end_year,is_deceased,deceased_year&order=full_name.asc');
+ return membersCache;
+}
+async function memberOptions(){
+ const m=await getMembers();return selectOptions(m,'id','full_name','Select member');
+}
+async function renderDashboard(){
+ const d=await rest('kindred_dashboard_summary?select=*');
+ const hist=await rest('historical_financial_summaries?select=period_year,annual_dues_collected,total_cash_received,expenses,closing_cash_balance,dues_outstanding&period_year=eq.2025');
+ const h=hist&&hist[0]?hist[0]:{};
+ const x=d&&d[0]?d[0]:{};
+ const cards=[
+  metric('General cash balance',money(x.general_cash_balance),'Opening cash plus verified ledger activity'),
+  metric('Kindred Purse balance',money(x.kindred_purse_balance),'Separate reserve account'),
+  metric('Members',Number(x.member_count||0),'Registered kindred members'),
+  metric('Pending transfers',money(x.pending_bank_transfers),'Not included in cash until verified'),
+  metric('Annual dues outstanding',money(x.annual_dues_outstanding),'All tracked years'),
+  metric('Levies outstanding',money(x.levies_outstanding),'Assigned less verified payments'),
+  metric('Fines outstanding',money(x.fines_outstanding),'General penalties and fines'),
+  metric('Kindred debts outstanding',money(x.kindred_debt_outstanding),'Liabilities still unpaid')
+ ].join('');
+ const tx=await rest('cash_transactions?select=id,transaction_type,description,amount,transaction_date,payment_method,verified,category&order=transaction_date.desc&limit=8');
+ const rows=(tx||[]).map(function(t){return '<tr><td>'+esc(t.transaction_date)+'</td><td><strong>'+esc(t.description)+'</strong><div class="small muted">'+esc(t.category||'')+'</div></td><td>'+esc(t.transaction_type)+'</td><td class="amount">'+money(t.amount)+'</td><td>'+badge(t.verified?'Verified':'Pending')+'</td></tr>';});
+ const add=isAdmin()?'<button class="primary" data-act="add-cash">Add income / expense</button>':'';
+ document.getElementById('pageContent').innerHTML=head('Financial overview','A live view of verified cash, the Kindred Purse and outstanding member obligations.',add)
+ +'<div class="cards">'+cards+'</div>'
+ +panel('Recent income and expenditure',table(['Date','Description','Type','Amount','Verification'],rows),'')
+ +'<div class="notice">Opening cash carry-forward: <strong>₦209,300</strong> from the 2025 closing balance. It is shown as opening cash, not counted again as 2026 income.</div>'
+ +(h.period_year?panel('2025 historical report','<div class="cards">'+metric('Dues collected',money(h.annual_dues_collected),'2025 report')+metric('Total cash received',money(h.total_cash_received),'2025 report')+metric('Expenses',money(h.expenses),'2025 report')+metric('Closing cash',money(h.closing_cash_balance),'Carried into 2026')+metric('Dues outstanding',money(h.dues_outstanding),'Not counted as cash')+'</div>'):'');
+}
+async function renderMembers(){
+ const members=await getMembers();
+ const action=isAdmin()?'<button class="primary" data-act="add-member">Add member</button>':'';
+ const rows=members.map(function(m){
+  const actions=isAdmin()?'<button class="action-btn" data-act="edit-member" data-id="'+m.id+'">Edit</button>':'';
+  return '<tr><td><strong>'+esc(m.full_name)+'</strong></td><td>'+esc(m.category)+'</td><td>'+esc(m.year_joined||'—')+'</td><td>'+esc(m.dues_tracking_start_year||'Not set')+'</td><td>'+(m.is_deceased?badge('Deceased'):badge('Active'))+'</td><td>'+actions+'</td></tr>';
+ });
+ document.getElementById('pageContent').innerHTML=head('Kindred members','The membership directory and each member’s dues-tracking start year.',action)
+ +panel('Member directory',table(['Member name','Category','Year joined','Dues tracking starts','Membership status',''],rows),'');
+}
+function addMember(){
+ const categories=['Abroad','Home-based','Student','Apprentice','Unassigned'].map(function(v){return {value:v,label:v};});
+ const body='<div class="form-grid">'+field('full_name','Full name','text','')+field('category','Current category','select','Home-based',{options:categories})+field('year_joined','Year joined (optional)','number','',{required:false,min:1900})+field('dues_tracking_start_year','Dues tracking begins (optional)','number','',{required:false,min:1900})+field('arrears_start_year','Arrears begin (optional)','number','',{required:false,min:1900})+field('arrears_end_year','Arrears end (optional)','number','',{required:false,min:1900})+field('notes','Admin notes (optional)','textarea','',{required:false})+'</div>';
+ openModal('Add kindred member',body,'Add member',async function(fd){
+  const row={full_name:fval(fd,'full_name'),category:fval(fd,'category'),year_joined:fval(fd,'year_joined')?Number(fval(fd,'year_joined')):null,dues_tracking_start_year:fval(fd,'dues_tracking_start_year')?Number(fval(fd,'dues_tracking_start_year')):null,arrears_start_year:fval(fd,'arrears_start_year')?Number(fval(fd,'arrears_start_year')):null,arrears_end_year:fval(fd,'arrears_end_year')?Number(fval(fd,'arrears_end_year')):null,notes:fval(fd,'notes')||null};
+  const created=await rest('members?select=*','POST',row);const m=created[0];
+  if(m.dues_tracking_start_year)await rest('member_category_history','POST',{member_id:m.id,category:m.category,effective_from_year:m.dues_tracking_start_year,notes:'Initial category at dues-tracking start'});
+  membersCache=[]; 
+ });
+}
+async function editMember(id){
+ const members=await getMembers();const m=members.find(function(x){return x.id===id;});if(!m)return;
+ const cats=['Abroad','Home-based','Student','Apprentice','Unassigned'].map(function(v){return {value:v,label:v};});
+ const body='<div class="form-grid">'+field('full_name','Full name','text',m.full_name)+field('category','Current category','select',m.category,{options:cats})+field('effective_year','Category effective from year','number',new Date().getFullYear(),{min:1900})+field('year_joined','Year joined','number',m.year_joined||'',{required:false,min:1900})+field('dues_tracking_start_year','Dues tracking begins','number',m.dues_tracking_start_year||'',{required:false,min:1900})+field('arrears_start_year','Arrears begin','number',m.arrears_start_year||'',{required:false,min:1900})+field('arrears_end_year','Arrears end','number',m.arrears_end_year||'',{required:false,min:1900})+field('is_deceased','Mark as deceased', 'checkbox',m.is_deceased)+field('deceased_year','Year of death (if deceased)','number',m.deceased_year||'',{required:false,min:1900})+'</div>';
+ openModal('Update member details',body,'Save changes',async function(fd){
+  const newCat=fval(fd,'category'),effective=Number(fval(fd,'effective_year'));
+  await rest('members?id=eq.'+encodeURIComponent(id),'PATCH',{full_name:fval(fd,'full_name'),category:newCat,year_joined:fval(fd,'year_joined')?Number(fval(fd,'year_joined')):null,dues_tracking_start_year:fval(fd,'dues_tracking_start_year')?Number(fval(fd,'dues_tracking_start_year')):null,arrears_start_year:fval(fd,'arrears_start_year')?Number(fval(fd,'arrears_start_year')):null,arrears_end_year:fval(fd,'arrears_end_year')?Number(fval(fd,'arrears_end_year')):null,is_deceased:fd.get('is_deceased')==='on',deceased_year:fval(fd,'deceased_year')?Number(fval(fd,'deceased_year')):null});
+  const history=await rest('member_category_history?select=id&member_id=eq.'+encodeURIComponent(id)+'&effective_from_year=eq.'+effective);
+  if(history&&history.length)await rest('member_category_history?member_id=eq.'+encodeURIComponent(id)+'&effective_from_year=eq.'+effective,'PATCH',{category:newCat});
+  else await rest('member_category_history','POST',{member_id:id,category:newCat,effective_from_year:effective,notes:'Category change recorded by Financial Secretary'});
+  membersCache=[];
+ });
+}
+async function renderDues(){
+ const [rows,members]=await Promise.all([rest('member_annual_dues?select=*&order=due_year.asc,full_name.asc'),getMembers()]);
+ const years=Array.from(new Set((rows||[]).map(function(r){return r.due_year;}))).sort();
+ const byMember={};(rows||[]).forEach(function(r){if(!byMember[r.member_id])byMember[r.member_id]={name:r.full_name,years:{}};byMember[r.member_id].years[r.due_year]=r;});
+ const tableRows=members.map(function(m){
+  const cells=years.map(function(y){
+    const r=byMember[m.id]&&byMember[m.id].years[y];
+    if(!r)return '<td class="due-cell"><button class="nottracked" disabled>Not tracked</button></td>';
+    let cls=r.payment_status==='Paid'?'paid':r.payment_status==='Part-paid'?'part':r.payment_status==='Pending Verification'?'pending':r.payment_status==='Exempt'?'nottracked':'unpaid';
+    const label=r.payment_status==='Exempt'?'Exempt':r.payment_status==='Rate not set'?'Rate missing':r.payment_status;
+    if(isAdmin())return '<td class="due-cell"><button class="'+cls+'" data-act="dues-payment" data-member="'+m.id+'" data-year="'+y+'" data-amount="'+Number(r.balance_due||0)+'" title="Due '+money(r.amount_due)+'; paid '+money(r.amount_paid)+'">'+esc(label)+'<br><span style="font-weight:600">'+money(r.amount_paid)+'</span></button></td>';
+    return '<td class="due-cell"><span class="status '+cls+'">'+esc(label)+'</span><div class="small mono">'+money(r.amount_paid)+'</div></td>';
+  }).join('');
+  return '<tr><td><strong>'+esc(m.full_name)+'</strong><div class="small muted">'+esc(m.category)+'</div></td>'+cells+'</tr>';
+ });
+ const actions=isAdmin()?'<button class="primary" data-act="dues-payment">Record dues payment</button>':'';
+ const grid='<div class="grid-note"><span><i class="legend-dot" style="background:#137a52"></i>Paid</span><span><i class="legend-dot" style="background:#c58a17"></i>Part-paid</span><span><i class="legend-dot" style="background:#b42318"></i>Unpaid</span><span><i class="legend-dot" style="background:#3970b7"></i>Pending verification</span></div>'
+ +(years.length?'<div class="table-wrap"><table><thead><tr><th>Member</th>'+years.map(function(y){return '<th class="due-cell">'+y+'</th>';}).join('')+'</tr></thead><tbody>'+tableRows.join('')+'</tbody></table></div>':empty('No annual dues tracking years have been set for members yet.'));
+ document.getElementById('pageContent').innerHTML=head('Annual dues register','Member-by-member annual dues history. Future years are not shown as unpaid.',actions)
+ +panel('Year-by-year payment status',grid,'')
+ +panel('Current dues rates','<div class="muted small">Abroad ₦12,000 · Home-based ₦6,000 · Student ₦3,000 · Apprentice ₦2,400. Historical rates remain effective-year based.</div>','');
+}
+async function addDuesPayment(memberId,year,amount){
+ const members=await getMembers();
+ const body='<div class="form-grid">'+field('member_id','Member','select',memberId||'',{options:selectOptions(members,'id','full_name','Select member')})+field('payment_year','Year covered','number',year||new Date().getFullYear(),{min:2000})+field('amount_paid','Amount actually received','number',amount||'',{step:'0.01',min:0.01})+field('payment_date','Date received','date',dateToday())+field('payment_method','Payment method','select','Cash',{options:[{value:'Cash',label:'Cash'},{value:'Bank Transfer',label:'Bank Transfer'}]})+field('receipt_number','Receipt number (optional)','text','',{required:false})+field('reference_number','Transfer/reference number','text','',{required:false})+'</div><label class="checkbox-line"><input type="checkbox" name="verified" checked> I confirm the money has actually been received / the bank transfer is verified</label>';
+ openModal('Record annual dues payment',body,'Save payment',async function(fd){
+  const method=fval(fd,'payment_method'),verified=fd.get('verified')==='on';
+  if(method==='Cash'&&!verified)throw new Error('Cash can only be recorded after it has actually been received.');
+  await rest('dues_payments?select=*','POST',{member_id:fval(fd,'member_id'),payment_year:Number(fval(fd,'payment_year')),amount_paid:Number(fval(fd,'amount_paid')),payment_date:fval(fd,'payment_date'),payment_method:method,receipt_number:fval(fd,'receipt_number')||null,reference_number:fval(fd,'reference_number')||null,verified:verified,received_by:session.user.id});
+ });
+}
+async function renderStatements(){
+ const members=await getMembers();
+ const selected=document.getElementById('statementMember')?document.getElementById('statementMember').value:'';
+ const chosen=selected||(members[0]?members[0].id:'');
+ const opts=members.map(function(m){return '<option value="'+m.id+'" '+(m.id===chosen?'selected':'')+'>'+esc(m.full_name)+'</option>';}).join('');
+ let rows=[];
+ if(chosen)rows=await rest('member_financial_statement?select=*&member_id=eq.'+encodeURIComponent(chosen)+'&order=entry_date.desc');
+ const html='<div class="filters"><div class="field"><label>Select member</label><select id="statementMember">'+opts+'</select></div></div>'
+ +table(['Date','Record type','Description','Amount due / pledged','Amount paid / redeemed','Outstanding','Status','Action'],(rows||[]).map(function(r){
+   const action=isAdmin()&&r.entry_type==='Opening Arrears'?'<button class="action-btn" data-act="arrears-payment" data-id="'+r.source_id+'">Record payment</button>':'—';
+   return '<tr><td>'+esc(r.entry_date||'—')+'</td><td>'+esc(r.entry_type)+'</td><td><strong>'+esc(r.description)+'</strong></td><td class="amount">'+money(r.amount_due)+'</td><td class="amount">'+money(r.amount_paid)+'</td><td class="amount">'+money(r.balance_due)+'</td><td>'+badge(r.status)+'</td><td>'+action+'</td></tr>';
+ }));
+ document.getElementById('pageContent').innerHTML=head('Member financial statements','Choose any member to view their recorded dues, levies, fines, pledges and recorded arrears. Approved kindred accounts can view the shared register.')
+ +panel('Member statement',html,'');
+ const sel=document.getElementById('statementMember');if(sel)sel.onchange=function(){renderStatements();};
+}
+
+async function renderLevies(){
+ const [levies,assignments,members]=await Promise.all([rest('levies?select=*&order=levy_date.desc'),rest('levy_assignments?select=*&order=id.desc'),getMembers()]);
+ const mm={};members.forEach(function(m){mm[m.id]=m.full_name;});
+ const ll={};levies.forEach(function(l){ll[l.id]=l;});
+ const rows=assignments.map(function(a){const l=ll[a.levy_id]||{};return '<tr><td>'+esc(mm[a.member_id]||'Unknown')+'</td><td>'+esc(l.levy_name||'—')+'</td><td class="amount">'+money(a.amount_due)+'</td><td class="amount">'+money(a.amount_paid)+'</td><td class="amount">'+money(Math.max(0,Number(a.amount_due)-Number(a.amount_paid)))+'</td><td>'+badge(Number(a.amount_paid)>=Number(a.amount_due)?'Paid':Number(a.amount_paid)>0?'Part-paid':'Unpaid')+'</td><td>'+(isAdmin()?'<button class="action-btn" data-act="levy-payment" data-id="'+a.id+'">Record payment</button>':'')+'</td></tr>';});
+ const action=isAdmin()?'<button class="primary" data-act="add-levy">Create levy</button>':'';
+ document.getElementById('pageContent').innerHTML=head('Levies','Each levy has its own register with individual member assessments and recorded payments.',action)
+ +panel('Levies and member assignments',table(['Member','Levy','Amount due','Paid','Outstanding','Status',''],rows),'');
+}
+async function addLevy(){
+ const body='<div class="form-grid">'+field('levy_name','Levy name','text','')+field('amount_per_member','Amount per member (₦)','number','10000',{step:'0.01',min:0.01})+field('levy_date','Date imposed','date',dateToday())+field('description','Purpose / description','textarea','',{required:false})+'</div><div class="notice">This will create the levy and assign it to all members currently in the register. No payment will be pre-recorded.</div>';
+ openModal('Create a new levy',body,'Create and assign',async function(fd){
+  const m=await getMembers();if(!m.length)throw new Error('Add the member register before creating a levy.');
+  const result=await rest('levies?select=*','POST',{levy_name:fval(fd,'levy_name'),description:fval(fd,'description')||null,amount_per_member:Number(fval(fd,'amount_per_member')),levy_date:fval(fd,'levy_date')});
+  const levy=result[0];
+  await rest('levy_assignments','POST',m.map(function(x){return {levy_id:levy.id,member_id:x.id,amount_due:Number(fval(fd,'amount_per_member')),amount_paid:0};}));
+ });
+}
+async function recordLevyPayment(id){
+ const body='<div class="form-grid">'+field('amount','Amount received','number','',{step:'0.01',min:0.01})+field('payment_date','Payment date','date',dateToday())+field('payment_method','Method','select','Cash',{options:[{value:'Cash',label:'Cash'},{value:'Bank Transfer',label:'Bank Transfer'}]})+field('receipt_number','Receipt number','text','',{required:false})+field('reference_number','Reference number','text','',{required:false})+'</div><label class="checkbox-line"><input name="verified" type="checkbox" checked> Payment actually received / transfer verified</label>';
+ openModal('Record levy payment',body,'Save payment',async function(fd){
+  const method=fval(fd,'payment_method'),verified=fd.get('verified')==='on';
+  if(method==='Cash'&&!verified)throw new Error('Cash payments must be confirmed as received.');
+  await rest('levy_payments?select=*','POST',{levy_assignment_id:id,amount:Number(fval(fd,'amount')),payment_date:fval(fd,'payment_date'),payment_method:method,receipt_number:fval(fd,'receipt_number')||null,reference_number:fval(fd,'reference_number')||null,verified:verified,received_by:session.user.id});
+ });
+}
+async function renderFines(){
+ const [fines,members]=await Promise.all([rest('fines?select=*&order=date_imposed.desc'),getMembers()]);
+ const mm={};members.forEach(function(m){mm[m.id]=m.full_name;});
+ const rows=fines.map(function(f){return '<tr><td>'+esc(mm[f.member_id]||'Unknown')+'</td><td><strong>'+esc(f.description)+'</strong></td><td>'+esc(f.date_imposed)+'</td><td class="amount">'+money(f.amount)+'</td><td class="amount">'+money(f.amount_paid)+'</td><td class="amount">'+money(Math.max(0,Number(f.amount)-Number(f.amount_paid)))+'</td><td>'+badge(Number(f.amount_paid)>=Number(f.amount)?'Paid':Number(f.amount_paid)>0?'Part-paid':'Unpaid')+'</td><td>'+(isAdmin()?'<button class="action-btn" data-act="fine-payment" data-id="'+f.id+'">Record payment</button>':'')+'</td></tr>';});
+ const action=isAdmin()?'<button class="primary" data-act="add-fine">Add fine / penalty</button>':'';
+ document.getElementById('pageContent').innerHTML=head('Fines & penalties','General-purpose penalties. The free-text description explains the reason for each fine.',action)
+ +panel('Fines register',table(['Member fined','Reason / description','Date imposed','Fine amount','Paid','Outstanding','Status',''],rows),'');
+}
+async function addFine(){
+ const m=await getMembers();
+ const body='<div class="form-grid">'+field('member_id','Member fined','select','',{options:selectOptions(m,'id','full_name','Select member')})+field('amount','Fine amount (₦)','number',5000,{step:'0.01',min:0.01})+field('date_imposed','Date imposed','date',dateToday())+field('description','Reason / description','textarea','',{required:true})+'</div>';
+ openModal('Add fine or penalty',body,'Save fine',async function(fd){
+  await rest('fines?select=*','POST',{member_id:fval(fd,'member_id'),description:fval(fd,'description'),amount:Number(fval(fd,'amount')),amount_paid:0,date_imposed:fval(fd,'date_imposed')});
+ });
+}
+async function finePayment(id){
+ const body='<div class="form-grid">'+field('amount','Amount received','number','',{step:'0.01',min:0.01})+field('payment_date','Payment date','date',dateToday())+field('payment_method','Method','select','Cash',{options:[{value:'Cash',label:'Cash'},{value:'Bank Transfer',label:'Bank Transfer'}]})+field('receipt_number','Receipt number','text','',{required:false})+field('reference_number','Reference number','text','',{required:false})+'</div><label class="checkbox-line"><input name="verified" type="checkbox" checked> Payment actually received / transfer verified</label>';
+ openModal('Record fine payment',body,'Save payment',async function(fd){
+  const method=fval(fd,'payment_method'),verified=fd.get('verified')==='on';
+  if(method==='Cash'&&!verified)throw new Error('Cash payments must be confirmed as received.');
+  await rest('fine_payments?select=*','POST',{fine_id:id,amount:Number(fval(fd,'amount')),payment_date:fval(fd,'payment_date'),payment_method:method,receipt_number:fval(fd,'receipt_number')||null,reference_number:fval(fd,'reference_number')||null,verified:verified,received_by:session.user.id});
+ });
+}
+async function renderPledges(){
+ const [pledges,members,redemptions]=await Promise.all([rest('pledges?select=*&order=pledge_date.desc'),getMembers(),rest('pledge_redemptions?select=*&order=redemption_date.desc')]);
+ const mm={};members.forEach(function(m){mm[m.id]=m.full_name;});
+ const rows=pledges.map(function(p){
+  const type=p.cash_amount!==null?'Cash pledge':(p.quantity!==null?Number(p.quantity)+' '+(p.unit||'items'):'Item / service');
+  return '<tr><td><strong>'+esc(mm[p.member_id]||'Unknown')+'</strong></td><td>'+esc(p.description)+'</td><td>'+esc(type)+'</td><td class="amount">'+(p.cash_amount!==null?money(p.cash_amount):'—')+'</td><td>'+esc(p.pledge_date||(p.pledge_year?'Reported '+p.pledge_year:'—'))+'</td><td>'+badge(p.status)+'</td><td>'+(isAdmin()?'<button class="action-btn" data-act="pledge-redemption" data-id="'+p.id+'">Redeem</button>':'')+'</td></tr>';
+ });
+ const action=isAdmin()?'<button class="primary" data-act="add-pledge">Add pledge</button>':'';
+ const rrows=redemptions.slice(0,20).map(function(r){const p=pledges.find(function(x){return x.id===r.pledge_id;})||{};return '<tr><td>'+esc(mm[p.member_id]||'Unknown')+'</td><td>'+esc(p.description||'Pledge')+'</td><td>'+esc(r.redemption_type)+'</td><td class="amount">'+(r.amount?money(r.amount):esc(r.quantity||'—'))+'</td><td>'+esc(r.redemption_date)+'</td><td>'+badge(r.verified?'Verified':'Pending / recorded')+'</td></tr>';});
+ document.getElementById('pageContent').innerHTML=head('Pledges & contributions','Promises are tracked separately from cash. Only verified cash redemptions enter the cash ledger.',action)
+ +panel('Pledge register',table(['Member','Pledge','Type','Cash value','Date','Status',''],rows),'')
+ +panel('Recent redemption history',table(['Member','Pledge','Method','Amount / quantity','Date','Status'],rrows),'');
+}
+async function addPledge(){
+ const m=await getMembers();
+ const body='<div class="form-grid">'+field('member_id','Member','select','',{options:selectOptions(m,'id','full_name','Select member')})+field('description','Pledge description','text','')+field('pledge_type','Pledge type','select','Physical Item',{options:[{value:'Physical Item',label:'Physical item / service'},{value:'Cash',label:'Cash pledge'}]})+field('cash_amount','Cash pledge amount (₦)','number','',{required:false,step:'0.01',min:0.01})+field('quantity','Quantity (for physical pledge)','number','',{required:false,step:'0.01',min:0.01})+field('unit','Unit (bags, items, etc.)','text','',{required:false})+field('pledge_date','Pledge date','date',dateToday())+field('purpose','Purpose / event','textarea','',{required:false})+'</div>';
+ openModal('Add pledge',body,'Save pledge',async function(fd){
+  const type=fval(fd,'pledge_type');const cash=type==='Cash'?Number(fval(fd,'cash_amount')):null;const qty=type==='Physical Item'?Number(fval(fd,'quantity')):null;
+  if(type==='Cash'&&(!cash||cash<=0))throw new Error('Enter the cash pledge amount.');
+  if(type==='Physical Item'&&(!qty||qty<=0))throw new Error('Enter the quantity for this physical pledge.');
+  await rest('pledges?select=*','POST',{member_id:fval(fd,'member_id'),description:fval(fd,'description'),quantity:qty,unit:fval(fd,'unit')||null,cash_amount:cash,purpose:fval(fd,'purpose')||null,pledge_date:fval(fd,'pledge_date'),status:'Outstanding'});
+ });
+}
+async function pledgeRedemption(id){
+ const body='<div class="form-grid">'+field('redemption_type','Redemption type','select','Cash',{options:[{value:'Cash',label:'Cash received'},{value:'Physical Item',label:'Physical item received'}]})+field('amount','Cash amount received (₦)','number','',{required:false,step:'0.01',min:0.01})+field('quantity','Quantity received','number','',{required:false,step:'0.01',min:0.01})+field('payment_method','Payment method','select','Cash',{options:[{value:'Cash',label:'Cash'},{value:'Bank Transfer',label:'Bank Transfer'}]})+field('redemption_date','Redemption date','date',dateToday())+field('receipt_number','Receipt number','text','',{required:false})+field('reference_number','Transfer/reference number','text','',{required:false})+field('notes','Notes','textarea','',{required:false})+'</div><label class="checkbox-line"><input type="checkbox" name="verified" checked> Cash has been received / transfer has been verified (physical item handovers are recorded immediately)</label>';
+ openModal('Redeem pledge',body,'Save redemption',async function(fd){
+  const type=fval(fd,'redemption_type'),method=fval(fd,'payment_method'),verified=fd.get('verified')==='on';
+  if(type==='Cash'&&(!Number(fval(fd,'amount'))||Number(fval(fd,'amount'))<=0))throw new Error('Enter the cash amount received.');
+  if(type==='Physical Item'&&(!Number(fval(fd,'quantity'))||Number(fval(fd,'quantity'))<=0))throw new Error('Enter the quantity received.');
+  if(type==='Cash'&&method==='Cash'&&!verified)throw new Error('Cash received must be verified.');
+  await rest('pledge_redemptions?select=*','POST',{pledge_id:id,redemption_type:type,amount:type==='Cash'?Number(fval(fd,'amount')):null,quantity:type==='Physical Item'?Number(fval(fd,'quantity')):null,redemption_date:fval(fd,'redemption_date'),payment_method:type==='Cash'?method:null,reference_number:fval(fd,'reference_number')||null,receipt_number:fval(fd,'receipt_number')||null,verified:type==='Cash'?verified:true,received_by:session.user.id,notes:fval(fd,'notes')||null});
+ });
+}
+async function renderCash(){
+ const rows=await rest('cash_transactions?select=*&order=transaction_date.desc&limit=500');
+ const trs=rows.map(function(t){return '<tr><td>'+esc(t.transaction_date)+'</td><td><strong>'+esc(t.description)+'</strong><div class="small muted">'+esc(t.category||'')+'</div></td><td>'+esc(t.transaction_type)+'</td><td class="amount">'+money(t.amount)+'</td><td>'+esc(t.payment_method||'—')+'</td><td>'+esc(t.reference_number||t.receipt_number||'—')+'</td><td>'+badge(t.verified?'Verified':'Pending')+'</td>'+(isAdmin()?'<td>'+(t.verified?'—':'<button class="action-btn" data-act="verify" data-table="cash_transactions" data-id="'+t.id+'">Verify</button>')+'</td>':'')+'</tr>';});
+ const action=isAdmin()?'<button class="primary" data-act="add-cash">Record transaction</button>':'';
+ document.getElementById('pageContent').innerHTML=head('Income & expenditure','The central cash ledger. Only verified receipts and confirmed payments change the cash balance.',action)
+ +panel('Cash transaction register',table(['Date','Description','Type','Amount','Method','Reference / receipt','Status'].concat(isAdmin()?['']:[]),trs),'');
+}
+async function addCash(){
+ const body='<div class="form-grid">'+field('transaction_type','Transaction type','select','Income',{options:[{value:'Income',label:'Income received'},{value:'Expense',label:'Expense paid'}]})+field('category','Category','select','Other',{options:['Annual Dues','Levies','Fines','Pledges','Donation / Contribution','Operating Expense','Sanitary Levy','Other'].map(function(x){return {value:x,label:x};})})+field('description','Description','text','')+field('amount','Amount (₦)','number','',{step:'0.01',min:0.01})+field('transaction_date','Transaction date','date',dateToday())+field('payment_method','Method','select','Cash',{options:[{value:'Cash',label:'Cash'},{value:'Bank Transfer',label:'Bank Transfer'}]})+field('counterparty','Received from / paid to','text','',{required:false})+field('receipt_number','Receipt number','text','',{required:false})+field('reference_number','Transfer reference','text','',{required:false})+field('notes','Notes','textarea','',{required:false})+'</div><label class="checkbox-line"><input type="checkbox" name="verified" checked> I confirm the transaction has actually occurred / transfer is verified</label>';
+ openModal('Record income or expenditure',body,'Save transaction',async function(fd){
+  const method=fval(fd,'payment_method'),verified=fd.get('verified')==='on';
+  if(method==='Cash'&&!verified)throw new Error('Cash entries should only be recorded after money is received or paid.');
+  await rest('cash_transactions?select=*','POST',{transaction_type:fval(fd,'transaction_type'),category:fval(fd,'category'),description:fval(fd,'description'),amount:Number(fval(fd,'amount')),transaction_date:fval(fd,'transaction_date'),payment_method:method,reference_number:fval(fd,'reference_number')||null,receipt_number:fval(fd,'receipt_number')||null,counterparty:fval(fd,'counterparty')||null,notes:fval(fd,'notes')||null,verified:verified,recorded_by:session.user.id});
+ });
+}
+async function renderPurse(){
+ const rows=await rest('purse_transactions?select=*&order=transaction_date.desc&limit=500');
+ const trs=rows.map(function(t){return '<tr><td>'+esc(t.transaction_date)+'</td><td>'+esc(t.transaction_type)+'</td><td><strong>'+esc(t.description)+'</strong></td><td class="amount">'+money(t.amount)+'</td><td>'+esc(t.payee||'—')+'</td><td>'+esc(t.reference_number||'—')+'</td></tr>';});
+ const action=isAdmin()?'<button class="primary" data-act="add-purse">Record purse movement</button>':'';
+ document.getElementById('pageContent').innerHTML=head('Kindred Purse management','Separate reserve account: deposits and expenses change its balance; transfers between General Cash and Purse are internal movements.',action)
+ +'<div class="notice">Purse transfers are not counted as new income. Transfers in reduce General Cash and increase the Purse; transfers out do the reverse.</div>'
+ +panel('Purse transaction history',table(['Date','Type','Description','Amount','Payee / source','Reference'],trs),'');
+}
+async function addPurse(){
+ const body='<div class="form-grid">'+field('transaction_type','Transaction type','select','Expense',{options:[{value:'Deposit',label:'Deposit — money received directly into purse'},{value:'Expense',label:'Expense — money paid from purse'},{value:'Transfer In',label:'Transfer in — from General Cash to Purse'},{value:'Transfer Out',label:'Transfer out — from Purse to General Cash'}]})+field('amount','Amount (₦)','number','',{step:'0.01',min:0.01})+field('transaction_date','Date','date',dateToday())+field('description','Purpose / narration','textarea','')+field('payee','Payee / source','text','',{required:false})+field('payment_method','Method','select','Cash',{options:[{value:'Cash',label:'Cash'},{value:'Bank Transfer',label:'Bank Transfer'}]})+field('reference_number','Reference / receipt','text','',{required:false})+field('notes','Notes','textarea','',{required:false})+'</div>';
+ openModal('Record Kindred Purse movement',body,'Save movement',async function(fd){
+  await rest('purse_transactions?select=*','POST',{transaction_type:fval(fd,'transaction_type'),description:fval(fd,'description'),amount:Number(fval(fd,'amount')),transaction_date:fval(fd,'transaction_date'),payment_method:fval(fd,'payment_method'),reference_number:fval(fd,'reference_number')||null,payee:fval(fd,'payee')||null,notes:fval(fd,'notes')||null,recorded_by:session.user.id});
+ });
+}
+async function renderDebts(){
+ const [debts,payments]=await Promise.all([rest('debts?select=*&order=incurred_date.desc'),rest('debt_payments?select=*&order=payment_date.desc')]);
+ const rows=debts.map(function(d){return '<tr><td><strong>'+esc(d.creditor)+'</strong></td><td>'+esc(d.description)+'</td><td>'+esc(d.incurred_date)+'</td><td class="amount">'+money(d.original_amount)+'</td><td class="amount">'+money(d.amount_paid)+'</td><td class="amount">'+money(Math.max(0,Number(d.original_amount)-Number(d.amount_paid)))+'</td><td>'+badge(Number(d.amount_paid)>=Number(d.original_amount)?'Settled':Number(d.amount_paid)>0?'Part-paid':'Unpaid')+'</td><td>'+(isAdmin()?'<button class="action-btn" data-act="debt-payment" data-id="'+d.id+'">Record repayment</button>':'')+'</td></tr>';});
+ const actions=isAdmin()?'<button class="primary" data-act="add-debt">Add liability</button>':'';
+ document.getElementById('pageContent').innerHTML=head('Debts & liabilities','Money owed by the kindred, with repayment history and remaining balances.',actions)
+ +panel('Outstanding liabilities',table(['Creditor','Reason','Incurred','Original debt','Paid','Balance','Status',''],rows),'');
+}
+async function addDebt(){
+ const body='<div class="form-grid">'+field('creditor','Creditor','text','')+field('original_amount','Original amount (₦)','number','',{step:'0.01',min:0.01})+field('incurred_date','Date incurred','date',dateToday())+field('expected_repayment_date','Expected repayment date','date','',{required:false})+field('description','Reason / details','textarea','')+'</div>';
+ openModal('Add kindred liability',body,'Save debt',async function(fd){
+  await rest('debts?select=*','POST',{creditor:fval(fd,'creditor'),original_amount:Number(fval(fd,'original_amount')),amount_paid:0,incurred_date:fval(fd,'incurred_date'),expected_repayment_date:fval(fd,'expected_repayment_date')||null,description:fval(fd,'description')});
+ });
+}
+async function debtPayment(id){
+ const body='<div class="form-grid">'+field('amount','Amount paid to creditor','number','',{step:'0.01',min:0.01})+field('payment_date','Payment date','date',dateToday())+field('payment_method','Method','select','Cash',{options:[{value:'Cash',label:'Cash'},{value:'Bank Transfer',label:'Bank Transfer'}]})+field('receipt_number','Receipt / evidence reference','text','',{required:false})+field('reference_number','Bank reference','text','',{required:false})+'</div><label class="checkbox-line"><input type="checkbox" name="verified" checked> Payment has actually been made / transfer confirmed</label>';
+ openModal('Record debt repayment',body,'Save repayment',async function(fd){
+  const method=fval(fd,'payment_method'),verified=fd.get('verified')==='on';
+  if(method==='Cash'&&!verified)throw new Error('Cash repayment must be confirmed as paid.');
+  await rest('debt_payments?select=*','POST',{debt_id:id,amount:Number(fval(fd,'amount')),payment_date:fval(fd,'payment_date'),payment_method:method,receipt_number:fval(fd,'receipt_number')||null,reference_number:fval(fd,'reference_number')||null,verified:verified,received_by:session.user.id});
+ });
+}
+async function arrearsPayment(id){
+ const body='<div class="form-grid">'+field('amount','Amount received against arrears','number','',{step:'0.01',min:0.01})+field('payment_date','Payment date','date',dateToday())+field('payment_method','Method','select','Cash',{options:[{value:'Cash',label:'Cash'},{value:'Bank Transfer',label:'Bank Transfer'}]})+field('receipt_number','Receipt number','text','',{required:false})+field('reference_number','Bank reference','text','',{required:false})+'</div><label class="checkbox-line"><input type="checkbox" name="verified" checked> Payment actually received / transfer verified</label>';
+ openModal('Record arrears payment',body,'Save payment',async function(fd){
+  const method=fval(fd,'payment_method'),verified=fd.get('verified')==='on';
+  if(method==='Cash'&&!verified)throw new Error('Cash must be confirmed as received.');
+  await rest('member_arrears_payments?select=*','POST',{arrears_id:id,amount:Number(fval(fd,'amount')),payment_date:fval(fd,'payment_date'),payment_method:method,receipt_number:fval(fd,'receipt_number')||null,reference_number:fval(fd,'reference_number')||null,verified:verified,received_by:session.user.id});
+ });
+}
+async function renderPending(){
+ if(!isAdmin()){document.getElementById('pageContent').innerHTML=head('Pending verification','Bank transfers awaiting confirmation.');return;}
+ const configs=[
+  ['dues_payments','Annual dues','amount_paid','payment_date'],
+  ['fine_payments','Fine','amount','payment_date'],
+  ['levy_payments','Levy','amount','payment_date'],
+  ['debt_payments','Debt repayment','amount','payment_date'],
+  ['pledge_redemptions','Cash pledge','amount','redemption_date'],
+  ['member_arrears_payments','Opening arrears','amount','payment_date']
+ ];
+ let all=[];
+ for(const c of configs){
+  const filter=c[0]==='pledge_redemptions'?'&redemption_type=eq.Cash':'';
+  const items=await rest(c[0]+'?select=id,'+c[2]+','+c[3]+',payment_method,reference_number,receipt_number,verified'+filter+'&verified=eq.false&payment_method=eq.Bank%20Transfer&order='+c[3]+'.asc');
+  (items||[]).forEach(function(x){all.push({table:c[0],kind:c[1],id:x.id,amount:x[c[2]],date:x[c[3]],reference:x.reference_number||x.receipt_number||'—'});});
+ }
+ const cash=await rest('cash_transactions?select=id,description,amount,transaction_date,reference_number&verified=eq.false&payment_method=eq.Bank%20Transfer&order=transaction_date.asc');
+ (cash||[]).forEach(function(x){all.push({table:'cash_transactions',kind:'General cash',id:x.id,amount:x.amount,date:x.transaction_date,reference:x.reference_number||x.description});});
+ const rows=all.map(function(x){return '<tr><td>'+esc(x.date)+'</td><td>'+esc(x.kind)+'</td><td>'+esc(x.reference)+'</td><td class="amount">'+money(x.amount)+'</td><td><button class="action-btn" data-act="verify" data-table="'+x.table+'" data-id="'+x.id+'">Verify receipt / payment</button></td></tr>';});
+ document.getElementById('pageContent').innerHTML=head('Pending bank transfers','Only verify after checking the kindred bank account or confirming that the payment has actually been made.')
+ +'<div class="notice warn-notice">Pending transfers are excluded from cash balances until verified. Verifying an arrears or dues receipt adds it to cash income; verifying a debt repayment adds it to cash expenditure.</div>'
+ +panel('Items awaiting verification',table(['Date','Record type','Reference / description','Amount',''],rows),'');
+}
+
+async function verifyPayment(tableName,id){
+ if(!isAdmin())throw new Error('Only the Financial Secretary can verify transfers.');
+ await rest(tableName+'?id=eq.'+encodeURIComponent(id),'PATCH',{verified:true,received_by:session.user.id});
+}
+async function renderAccess(){
+ const [profiles,members]=await Promise.all([rest('profiles?select=id,email,role,is_active,member_id,created_at&order=created_at.desc'),getMembers()]);
+ const mm={};members.forEach(function(m){mm[m.id]=m.full_name;});
+ const rows=profiles.map(function(p){return '<tr><td><strong>'+esc(p.email||'No email saved')+'</strong><div class="small muted">'+esc(p.id)+'</div></td><td>'+esc(p.role)+'</td><td>'+esc(mm[p.member_id]||'Not linked')+'</td><td>'+badge(p.is_active?'Active':'Awaiting approval')+'</td><td><button class="action-btn" data-act="link-profile" data-id="'+p.id+'">Link / update</button></td></tr>';});
+ const link='<a class="action-btn" href="https://supabase.com/dashboard/project/npisadmlnhomljemcqpk/auth/users" target="_blank" rel="noopener">Open Auth Users to invite a member ↗</a>';
+ document.getElementById('pageContent').innerHTML=head('Member account access','Create a member invitation in Supabase Auth, then link the account to the correct member here.',link)
+ +'<div class="notice">New sign-ups start inactive and cannot view the financial records. After you invite the member under Authentication → Users, refresh this page, link their account to a member record and activate access.</div>'
+ +panel('Registered login accounts',table(['Email / account ID','Role','Linked member','Access status',''],rows),'');
+}
+async function linkProfile(id){
+ const [profiles,members]=await Promise.all([rest('profiles?select=id,email,role,is_active,member_id&id=eq.'+encodeURIComponent(id)),getMembers()]);
+ const p=profiles[0];
+ const body='<div class="notice">'+esc(p.email||p.id)+'</div><div class="form-grid">'+field('member_id','Link to member record','select',p.member_id||'',{options:selectOptions(members,'id','full_name','Select member')})+field('is_active','Activate portal access','checkbox',p.is_active)+'</div><div class="small muted">A member account must be linked to the correct kindred record before activation.</div>';
+ openModal('Link and approve account',body,'Save access',async function(fd){
+  if(!fval(fd,'member_id'))throw new Error('Select the kindred member this login belongs to.');
+  await rest('profiles?id=eq.'+encodeURIComponent(id),'PATCH',{member_id:fval(fd,'member_id'),is_active:fd.get('is_active')==='on'});
+ });
+}
+async function renderAudit(){
+ const rows=await rest('audit_logs?select=*&order=created_at.desc&limit=300');
+ const trs=rows.map(function(r){return '<tr><td>'+esc(new Date(r.created_at).toLocaleString())+'</td><td>'+esc(r.action)+'</td><td>'+esc(r.table_name)+'</td><td>'+esc(r.record_id||'—')+'</td><td class="small">'+esc(JSON.stringify(r.old_values||{}).slice(0,100))+'</td><td class="small">'+esc(JSON.stringify(r.new_values||{}).slice(0,100))+'</td></tr>';});
+ document.getElementById('pageContent').innerHTML=head('Financial activity history','Automatic before-and-after audit entries for financial and member record changes.')
+ +panel('Latest audited actions',table(['Time','Action','Record type','Record ID','Previous value','New value'],trs),'');
+}
+async function renderSettings(){
+ const [rates,balances]=await Promise.all([rest('dues_rates?select=*&order=effective_year.desc,category.asc'),rest('account_opening_balances?select=*&order=effective_year.desc')]);
+ const rrows=rates.map(function(r){return '<tr><td>'+esc(r.category)+'</td><td>'+esc(r.effective_year)+'</td><td class="amount">'+money(r.annual_amount)+'</td><td><button class="action-btn" data-act="edit-rate" data-category="'+esc(r.category)+'" data-year="'+r.effective_year+'" data-amount="'+r.annual_amount+'">Edit</button></td></tr>';});
+ const brows=balances.map(function(b){return '<tr><td>'+esc(b.account_name)+'</td><td>'+esc(b.effective_year)+'</td><td class="amount">'+money(b.opening_amount)+'</td><td>'+esc(b.notes||'—')+'</td></tr>';});
+ document.getElementById('pageContent').innerHTML=head('Rates & year settings','Manage effective-year dues rates and separate account opening balances.',isAdmin()?'<button class="primary" data-act="opening-balance">Add opening balance</button>':'')
+ +panel('Annual dues rates',table(['Category','Effective year','Annual amount',''],rrows),isAdmin()?'<button class="primary" data-act="add-rate">Add / change rate</button>':'')
+ +panel('Account opening balances',table(['Account','Year','Opening balance','Notes'],brows),'');
+}
+async function editRate(category,year,amount){
+ const cats=['Abroad','Home-based','Student','Apprentice','Unassigned'].map(function(v){return {value:v,label:v};});
+ const body='<div class="form-grid">'+field('category','Member category','select',category,{options:cats})+field('effective_year','Effective from year','number',year,{min:2000})+field('annual_amount','Annual amount (₦)','number',amount,{step:'0.01',min:0})+'</div><div class="small muted">Historical records remain tied to their original effective year.</div>';
+ openModal('Set annual dues rate',body,'Save rate',async function(fd){
+  const cat=fval(fd,'category'),yr=Number(fval(fd,'effective_year')),amt=Number(fval(fd,'annual_amount'));
+  const found=await rest('dues_rates?select=id&category=eq.'+encodeURIComponent(cat)+'&effective_year=eq.'+yr);
+  if(found.length)await rest('dues_rates?id=eq.'+encodeURIComponent(found[0].id),'PATCH',{annual_amount:amt});
+  else await rest('dues_rates','POST',{category:cat,effective_year:yr,annual_amount:amt});
+ });
+}
+async function addOpeningBalance(){
+ const body='<div class="form-grid">'+field('account_name','Account','select','General Cash',{options:[{value:'General Cash',label:'General Cash'},{value:'Kindred Purse',label:'Kindred Purse'}]})+field('effective_year','Opening year','number',new Date().getFullYear(),{min:2000})+field('opening_amount','Opening amount (₦)','number','',{step:'0.01',min:0})+field('notes','Narration','textarea','',{required:false})+'</div>';
+ openModal('Add opening balance',body,'Save balance',async function(fd){
+  await rest('account_opening_balances?select=*','POST',{account_name:fval(fd,'account_name'),effective_year:Number(fval(fd,'effective_year')),opening_amount:Number(fval(fd,'opening_amount')),notes:fval(fd,'notes')||null,recorded_by:session.user.id});
+ });
+}
+async function renderReports(){
+ const [rows,hist]=await Promise.all([
+  rest('cash_transactions?select=transaction_type,amount,transaction_date,category,description,verified&order=transaction_date.desc&limit=1000'),
+  rest('historical_financial_summaries?select=*&order=period_year.desc')
+ ]);
+ const verified=rows.filter(function(x){return x.verified;});
+ const income=verified.filter(function(x){return x.transaction_type==='Income';}).reduce(function(a,x){return a+Number(x.amount);},0);
+ const expenses=verified.filter(function(x){return x.transaction_type==='Expense';}).reduce(function(a,x){return a+Number(x.amount);},0);
+ const hrows=hist.map(function(h){return '<tr><td>'+esc(h.period_year)+'</td><td class="amount">'+money(h.annual_dues_collected)+'</td><td class="amount">'+money(h.other_cash_received)+'</td><td class="amount">'+money(h.fines_collected)+'</td><td class="amount">'+money(h.total_cash_received)+'</td><td class="amount">'+money(h.expenses)+'</td><td class="amount">'+money(h.closing_cash_balance)+'</td><td class="amount">'+money(h.dues_outstanding)+'</td></tr>';});
+ const detail=(hist[0]&&hist[0].report_details&&hist[0].report_details.cash_received_breakdown)||[];
+ const drows=detail.map(function(x){return '<tr><td>'+esc(x.description)+'</td><td class="amount">'+money(x.amount)+'</td></tr>';});
+ const body='<div class="cards">'+metric('Verified income',money(income),'Live cash ledger')+metric('Verified expenditure',money(expenses),'Live cash ledger')+metric('Net ledger activity',money(income-expenses),'Verified income less expenditure')+metric('Transactions',verified.length,'Verified central cash ledger rows')+'</div>'
+ +panel('Historical financial statements',table(['Year','Dues collected','Other receipts','Fines','Total cash received','Expenses','Closing balance','Dues outstanding'],hrows),'')
+ +(drows.length?panel('2025 recorded receipt breakdown',table(['Report description','Amount'],drows),''):'')
+ +'<button class="primary" data-act="export-csv">Export live cash ledger CSV</button>';
+ document.getElementById('pageContent').innerHTML=head('Financial reports','Historical report totals are shown separately from the live cash ledger. Historical figures are not counted again as current income.')+body;
+}
+
+function exportCSV(){
+ rest('cash_transactions?select=transaction_date,transaction_type,category,description,amount,payment_method,reference_number,receipt_number,verified&order=transaction_date.asc&limit=5000').then(function(rows){
+  const cols=['transaction_date','transaction_type','category','description','amount','payment_method','reference_number','receipt_number','verified'];
+  const csv=[cols.join(',')].concat(rows.map(function(r){return cols.map(function(c){return '"'+String(r[c]===null?'':r[c]).replace(/"/g,'""')+'"';}).join(',');})).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='umuogbualu-cash-ledger.csv';a.click();URL.revokeObjectURL(url);
+ }).catch(function(e){toast(e.message,false);});
+}
+async function handleAction(btn){
+ const a=btn.getAttribute('data-act'),id=btn.getAttribute('data-id');
+ try{
+  if(a==='add-member')addMember();
+  else if(a==='edit-member')await editMember(id);
+  else if(a==='dues-payment')await addDuesPayment(btn.getAttribute('data-member'),btn.getAttribute('data-year'),Number(btn.getAttribute('data-amount')||0));
+  else if(a==='add-levy')addLevy();
+  else if(a==='levy-payment')recordLevyPayment(id);
+  else if(a==='add-fine')addFine();
+  else if(a==='fine-payment')finePayment(id);
+  else if(a==='add-pledge')addPledge();
+  else if(a==='pledge-redemption')pledgeRedemption(id);
+  else if(a==='add-cash')addCash();
+  else if(a==='add-purse')addPurse();
+  else if(a==='add-debt')addDebt();
+  else if(a==='debt-payment')debtPayment(id);
+  else if(a==='arrears-payment')arrearsPayment(id);
+  else if(a==='verify'){await verifyPayment(btn.getAttribute('data-table'),id);toast('Payment verified and reflected in the ledger.');await go(currentPage);}
+  else if(a==='link-profile')linkProfile(id);
+  else if(a==='add-rate')editRate('Abroad',new Date().getFullYear(),12000);
+  else if(a==='edit-rate')editRate(btn.getAttribute('data-category'),Number(btn.getAttribute('data-year')),Number(btn.getAttribute('data-amount')));
+  else if(a==='opening-balance')addOpeningBalance();
+  else if(a==='export-csv')exportCSV();
+ }catch(e){toast(e.message,false);}
+}
+document.addEventListener('click',function(e){
+ const nav=e.target.closest('[data-page]');if(nav){go(nav.getAttribute('data-page'));return;}
+ const act=e.target.closest('[data-act]');if(act){handleAction(act);}
+});
+document.getElementById('loginForm').addEventListener('submit',async function(e){
+ e.preventDefault();const btn=document.getElementById('loginButton'),err=document.getElementById('loginError');btn.disabled=true;btn.textContent='Signing in…';err.textContent='';
+ try{
+  const data=await authFetch('/token?grant_type=password',{email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPassword').value});
+  session={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+((data.expires_in||3600)*1000),user:data.user};saveSession();await afterLogin();
+ }catch(ex){err.textContent=ex.message;btn.disabled=false;btn.textContent='Sign in securely';}
+});
+document.getElementById('signOutButton').onclick=signOut;document.getElementById('pendingSignOut').onclick=signOut;
+document.getElementById('mobileMenu').onclick=function(){document.getElementById('sidebar').classList.toggle('open');};
+
+(async function boot(){
+ const ok=await ensureSession();
+ if(ok){
+  try{await afterLogin();}catch(e){session=null;sessionStorage.removeItem(AUTH_KEY);showPanel('loginPanel');document.getElementById('loginError').textContent=e.message;}
+ }else showPanel('loginPanel');
+})();
+})();
+</script>
+</body>
+</html>
