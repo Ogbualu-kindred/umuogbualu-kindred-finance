@@ -261,7 +261,7 @@ function closeModal(){document.getElementById('modalRoot').innerHTML='';}
 function fval(fd,key){return String(fd.get(key)||'').trim();}
 function isAdmin(){return profile&&profile.role==='admin';}
 async function getMembers(){
- if(!membersCache.length)membersCache=await rest('members?select=id,full_name,category,year_joined,dues_tracking_start_year,arrears_start_year,arrears_end_year,is_deceased,deceased_year&order=full_name.asc');
+ if(!membersCache.length)membersCache=await rest('members?select=id,full_name,category,year_joined,dues_tracking_start_year,arrears_start_year,arrears_end_year,is_deceased,deceased_year&merged_into_member_id=is.null&order=full_name.asc');
  return membersCache;
 }
 async function memberOptions(){
