@@ -417,6 +417,25 @@ async function addDuesPayment(memberId,year,amount){
   await rest('dues_payments?select=*','POST',{member_id:fval(fd,'member_id'),payment_year:Number(fval(fd,'payment_year')),amount_paid:Number(fval(fd,'amount_paid')),payment_date:fval(fd,'payment_date'),payment_method:method,receipt_number:fval(fd,'receipt_number')||null,reference_number:fval(fd,'reference_number')||null,verified:verified,received_by:session.user.id});
  });
 }
+async function addOpeningArrears(){
+ const members=await getMembers();
+ const body='<div class="notice">Enter the year the unpaid amount belongs to. When the member pays, record the actual date money is received. The payment will be posted to that actual cash year automatically.</div><div class="form-grid">'
+  +field('member_id','Member','select','',{options:selectOptions(members,'id','full_name','Select member')})
+  +field('as_of_year','Arrears relate to year','number','2025',{min:2000,max:new Date().getFullYear()})
+  +field('description','What is unpaid?','text','Annual dues arrears')
+  +field('amount','Total arrears amount (₦)','number','',{step:'0.01',min:0.01})
+  +field('notes','Notes / explanation (optional)','textarea','',{required:false})
+  +'</div>';
+ openModal('Record member opening arrears',body,'Save arrears',async function(fd){
+  const memberId=fval(fd,'member_id'),year=Number(fval(fd,'as_of_year')),amount=Number(fval(fd,'amount'));
+  if(!memberId)throw new Error('Please select a member.');
+  if(!Number.isInteger(year)||year<2000||year>new Date().getFullYear())throw new Error('Enter a valid arrears year.');
+  if(!Number.isFinite(amount)||amount<=0)throw new Error('Enter an arrears amount greater than zero.');
+  const existing=await rest('member_opening_arrears?select=id,description,amount&member_id=eq.'+encodeURIComponent(memberId)+'&as_of_year=eq.'+year);
+  if(existing&&existing.length)throw new Error('An arrears entry already exists for this member and year. Open Member Statements and use that existing entry instead of recording it twice.');
+  await rest('member_opening_arrears?select=*','POST',{member_id:memberId,as_of_year:year,description:fval(fd,'description'),amount:amount,amount_paid:0,notes:fval(fd,'notes')||null});
+ });
+}
 async function renderStatements(){
  const members=await getMembers();
  const selected=document.getElementById('statementMember')?document.getElementById('statementMember').value:'';
@@ -429,7 +448,7 @@ async function renderStatements(){
    const action=isAdmin()&&r.entry_type==='Opening Arrears'?'<button class="action-btn" data-act="arrears-payment" data-id="'+r.source_id+'">Record payment</button>':'—';
    return '<tr><td>'+esc(r.entry_date||'—')+'</td><td>'+esc(r.entry_type)+'</td><td><strong>'+esc(r.description)+'</strong></td><td class="amount">'+money(r.amount_due)+'</td><td class="amount">'+money(r.amount_paid)+'</td><td class="amount">'+money(r.balance_due)+'</td><td>'+badge(r.status)+'</td><td>'+action+'</td></tr>';
  }));
- document.getElementById('pageContent').innerHTML=head('Member financial statements','Choose any member to view their recorded dues, levies, fines, pledges and recorded arrears. Approved kindred accounts can view the shared register.')
+ document.getElementById('pageContent').innerHTML=head('Member financial statements','Choose any member to view their recorded dues, levies, fines, pledges and recorded arrears. Approved kindred accounts can view the shared register.',isAdmin()?'<button class="primary" data-act="add-arrears">Record opening arrears</button>':'')
  +panel('Member statement',html,'');
  const sel=document.getElementById('statementMember');if(sel)sel.onchange=function(){renderStatements();};
 }
@@ -735,6 +754,7 @@ async function handleAction(btn){
   else if(a==='add-debt')addDebt();
   else if(a==='debt-payment')debtPayment(id);
   else if(a==='arrears-payment')arrearsPayment(id);
+  else if(a==='add-arrears')addOpeningArrears();
   else if(a==='verify'){await verifyPayment(btn.getAttribute('data-table'),id);toast('Payment verified and reflected in the ledger.');await go(currentPage);}
   else if(a==='link-profile')linkProfile(id);
   else if(a==='add-rate')editRate('Abroad',new Date().getFullYear(),12000);
