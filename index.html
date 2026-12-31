@@ -43,6 +43,7 @@
       <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="name@example.com"></div>
       <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></div>
       <button class="primary full" id="loginButton" type="submit">Sign in securely</button>
+      <button class="secondary full" id="forgotPasswordButton" type="button" style="margin-top:10px">Forgot password? Send me a reset link</button>
       <div id="loginError" class="small" style="color:#b42318;margin-top:12px"></div>
     </form>
     <div class="login-foot">Member accounts are created and approved by the Financial Secretary. If your access has not yet been activated, contact the Secretary.</div>
@@ -56,9 +57,9 @@
       <div class="brand-mark">UK</div>
       <div><div class="brand-title">UMUOGBUALU KINDRED</div><div class="brand-sub">Financial Transparency & Dues Management</div></div>
     </div>
-    <div class="eyebrow">Member invitation</div>
-    <h1>Set your password.</h1>
-    <p>Your email invitation has been confirmed. Create a password to finish setting up your account.</p>
+    <div class="eyebrow" id="passwordFlowEyebrow">Account setup</div>
+    <h1 id="passwordFlowTitle">Set your password.</h1>
+    <p id="passwordFlowDescription">Create and confirm a password to finish setting up your account.</p>
     <div id="inviteEmail" class="notice"></div>
     <form id="invitePasswordForm">
       <div class="field"><label for="invitePassword">Create password</label><input id="invitePassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters"></div>
@@ -105,6 +106,7 @@
 const SUPABASE_URL='https://npisadmlnhomljemcqpk.supabase.co';
 const PUBLISHABLE_KEY='sb_publishable_4bEbCt-_14qYQV-xOcJQ5A_skfBGu7h';
 const AUTH_KEY='kindred_finance_session_v1';
+const PORTAL_URL='https://ogbualu-kindred.github.io/umuogbualu-kindred-finance/';
 const authURL=SUPABASE_URL+'/auth/v1';
 const restURL=SUPABASE_URL+'/rest/v1/';
 let session=null;
@@ -192,13 +194,22 @@ async function checkInviteRedirect(){
   document.getElementById('loginError').textContent=message+' Please ask the Financial Secretary to send a new invitation.';
   return true;
  }
- if(flowType!=='invite'||!accessToken)return false;
+ if((flowType!=='invite'&&flowType!=='recovery')||!accessToken)return false;
  session={access_token:accessToken,refresh_token:params.get('refresh_token')||'',expires_at:Date.now()+(Number(params.get('expires_in')||3600)*1000),user:null};
  const res=await fetch(authURL+'/user',{headers:{apikey:PUBLISHABLE_KEY,Authorization:'Bearer '+session.access_token}});
  const raw=await res.text();let data={};try{data=raw?JSON.parse(raw):{};}catch(_){}
  if(!res.ok)throw new Error(data.msg||data.message||'This invitation link is invalid or has expired. Ask for a new invitation.');
  session.user=data;saveSession();
- document.getElementById('inviteEmail').textContent=data.email||'Invitation confirmed';
+ document.getElementById('inviteEmail').textContent=data.email||'Account email confirmed';
+ if(flowType==='recovery'){
+  document.getElementById('passwordFlowEyebrow').textContent='Password recovery';
+  document.getElementById('passwordFlowTitle').textContent='Choose a new password.';
+  document.getElementById('passwordFlowDescription').textContent='Create and confirm a new password for your account.';
+ }else{
+  document.getElementById('passwordFlowEyebrow').textContent='Member invitation';
+  document.getElementById('passwordFlowTitle').textContent='Set your password.';
+  document.getElementById('passwordFlowDescription').textContent='Create and confirm a password to finish setting up your account.';
+ }
  showPanel('invitePanel');
  return true;
 }
@@ -742,6 +753,22 @@ document.getElementById('loginForm').addEventListener('submit',async function(e)
   const data=await authFetch('/token?grant_type=password',{email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPassword').value});
   session={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+((data.expires_in||3600)*1000),user:data.user};saveSession();await afterLogin();
  }catch(ex){err.textContent=ex.message;btn.disabled=false;btn.textContent='Sign in securely';}
+});
+document.getElementById('forgotPasswordButton').addEventListener('click',async function(){
+ const email=document.getElementById('loginEmail').value.trim();
+ const err=document.getElementById('loginError');
+ const btn=this;
+ err.textContent='';
+ if(!email){err.textContent='Enter your email address first, then select Forgot password.';return;}
+ btn.disabled=true;btn.textContent='Sending reset email…';
+ try{
+  await authFetch('/recover?redirect_to='+encodeURIComponent(PORTAL_URL),{email:email});
+  err.style.color='#137a52';
+  err.textContent='Password reset email requested. Check your inbox and spam folder, then open the newest reset link.';
+ }catch(ex){
+  err.style.color='#b42318';
+  err.textContent=ex.message;
+ }finally{btn.disabled=false;btn.textContent='Forgot password? Send me a reset link';}
 });
 document.getElementById('invitePasswordForm').addEventListener('submit',async function(e){
  e.preventDefault();
