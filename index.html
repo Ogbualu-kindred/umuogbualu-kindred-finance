@@ -91,6 +91,7 @@ let profile=null;
 let currentPage='dashboard';
 let membersCache=[];
 let toastTimer=null;
+let cashSelectedYear=String(new Date().getFullYear());
 
 const adminNav=[
  ['dashboard','Overview','▦'],
@@ -455,13 +456,47 @@ async function pledgeRedemption(id){
  });
 }
 async function renderCash(){
- const rows=await rest('cash_transactions?select=*&order=transaction_date.desc&limit=500');
- const trs=rows.map(function(t){return '<tr><td>'+esc(t.transaction_date)+'</td><td><strong>'+esc(t.description)+'</strong><div class="small muted">'+esc(t.category||'')+'</div></td><td>'+esc(t.transaction_type)+'</td><td class="amount">'+money(t.amount)+'</td><td>'+esc(t.payment_method||'—')+'</td><td>'+esc(t.reference_number||t.receipt_number||'—')+'</td><td>'+badge(t.verified?'Verified':'Pending')+'</td>'+(isAdmin()?'<td>'+(t.verified?'—':'<button class="action-btn" data-act="verify" data-table="cash_transactions" data-id="'+t.id+'">Verify</button>')+'</td>':'')+'</tr>';});
- const action=isAdmin()?'<button class="primary" data-act="add-cash">Record transaction</button>':'';
- document.getElementById('pageContent').innerHTML=head('Income & expenditure','The central cash ledger. Only verified receipts and confirmed payments change the cash balance.',action)
- +panel('Cash transaction register',table(['Date','Description','Type','Amount','Method','Reference / receipt','Status'].concat(isAdmin()?['']:[]),trs),'');
-}
-async function addCash(){
+ const [rows,hist]=await Promise.all([
+  rest('cash_transactions?select=*&order=transaction_date.desc&limit=5000'),
+  rest('historical_financial_summaries?select=*&order=period_year.desc')
+ ]);
+ const yearsSet=new Set([String(new Date().getFullYear())]);
+ (rows||[]).forEach(function(t){if(t.transaction_date)yearsSet.add(String(t.transaction_date).slice(0,4));});
+ (hist||[]).forEach(function(h){yearsSet.add(String(h.period_year));});
+ const years=Array.from(yearsSet).sort(function(a,b){return Number(b)-Number(a);});
+ if(!years.includes(String(cashSelectedYear)))cashSelectedYear=years[0];
+ const selected=String(cashSelectedYear);
+ const yearRows=(rows||[]).filter(function(t){return String(t.transaction_date||'').slice(0,4)===selected;});
+ const verified=yearRows.filter(function(t){return t.verified;});
+ const pending=yearRows.filter(function(t){return !t.verified;});
+ const income=verified.filter(function(t){return t.transaction_type==='Income';}).reduce(function(a,t){return a+Number(t.amount||0);},0);
+ const expenses=verified.filter(function(t){return t.transaction_type==='Expense';}).reduce(function(a,t){return a+Number(t.amount||0);},0);
+ const pendingAmount=pending.reduce(function(a,t){return a+Number(t.amount||0);},0);
+ const historical=(hist||[]).find(function(h){return String(h.period_year)===selected;});
+ const yearOptions=years.map(function(y){return '<option value="'+esc(y)+'" '+(y===selected?'selected':'')+'>'+esc(y)+'</option>';}).join('');
+ const filter='<div class="filters" style="margin-bottom:16px"><div class="field"><label for="cashYearSelect">Select financial year</label><select id="cashYearSelect">'+yearOptions+'</select></div></div>';
+ const cards='<div class="cards">'+metric('Verified income',money(income),'Cash received in '+selected)+metric('Verified expenditure',money(expenses),'Payments made in '+selected)+metric('Net ledger movement',money(income-expenses),'Income less expenditure')+metric('Pending transactions',money(pendingAmount),pending.length+' transaction(s), excluded from balance')+'</div>';
+ const trs=yearRows.map(function(t){return '<tr><td>'+esc(t.transaction_date)+'</td><td><strong>'+esc(t.description)+'</strong><div class="small muted">'+esc(t.category||'')+'</div></td><td>'+esc(t.transaction_type)+'</td><td class="amount">'+money(t.amount)+'</td><td>'+esc(t.payment_method||'—')+'</td><td>'+esc(t.reference_number||t.receipt_number||'—')+'</td><td>'+badge(t.verified?'Verified':'Pending')+'</td>'+(isAdmin()?'<td>'+(t.verified?'—':'<button class="action-btn" data-act="verify" data-table="cash_transactions" data-id="'+t.id+'">Verify</button>')+'</td>':'')+'</tr>';});
+ const histCards=historical?'<div class="cards">'+metric('Dues collected',money(historical.annual_dues_collected),'Historical report')+metric('Other cash received',money(historical.other_cash_received),'Historical report')+metric('Fines collected',money(historical.fines_collected),'Historical report')+metric('Total cash received',money(historical.total_cash_received),'Historical report')+metric('Expenses',money(historical.expenses),'Historical report')+metric('Closing cash balance',money(historical.closing_cash_balance),'Historical report')+metric('Dues outstanding',money(historical.dues_outstanding),'Not cash received')+'</div>':'';
+ const details=historical&&historical.report_details?historical.report_details:{};
+ const receiptRows=(details.cash_received_breakdown||[]).map(function(x){return '<tr><td>'+esc(x.description)+'</td><td class="amount">'+money(x.amount)+'</td></tr>';});
+ const expenseRows=(details.expenses||[]).map(function(x){return '<tr><td>'+esc(x.description)+'</td><td class="amount">'+money(x.amount)+'</td></tr>';});
+ const historicPanels=historical
+  ?'<div class="notice">This is the historical statement saved for '+selected+'. It is shown separately from the live cash ledger so historical receipts are not counted again as new income.</div>'
+   +panel(selected+' historical receipt details',table(['Receipt description','Amount'],receiptRows),'')
+   +panel(selected+' historical expenditure details',table(['Expense description','Amount'],expenseRows),'')
+  :'';
+ const liveTitle='Live cash transactions — '+selected;
+ const exportAction='<button class="primary" data-act="export-csv">Export full cash ledger CSV</button>';
+ document.getElementById('pageContent').innerHTML=head('Income & expenditure','Select a financial year to view its income, expenditure, verification status and historical report details.',isAdmin()?'<button class="primary" data-act="add-cash">Record transaction</button>':'')
+ +filter+cards
+ +(historical?panel(selected+' historical report summary',histCards,''):'')
+ +historicPanels
+ +panel(liveTitle,table(['Date','Description','Type','Amount','Method','Reference / receipt','Status'].concat(isAdmin()?['']:[]),trs),'')
+ +exportAction;
+ const yearSelect=document.getElementById('cashYearSelect');
+ if(yearSelect)yearSelect.onchange=function(){cashSelectedYear=this.value;renderCash();};
+}async function addCash(){
  const body='<div class="form-grid">'+field('transaction_type','Transaction type','select','Income',{options:[{value:'Income',label:'Income received'},{value:'Expense',label:'Expense paid'}]})+field('category','Category','select','Other',{options:['Annual Dues','Levies','Fines','Pledges','Donation / Contribution','Operating Expense','Sanitary Levy','Other'].map(function(x){return {value:x,label:x};})})+field('description','Description','text','')+field('amount','Amount (₦)','number','',{step:'0.01',min:0.01})+field('transaction_date','Transaction date','date',dateToday())+field('payment_method','Method','select','Cash',{options:[{value:'Cash',label:'Cash'},{value:'Bank Transfer',label:'Bank Transfer'}]})+field('counterparty','Received from / paid to','text','',{required:false})+field('receipt_number','Receipt number','text','',{required:false})+field('reference_number','Transfer reference','text','',{required:false})+field('notes','Notes','textarea','',{required:false})+'</div><label class="checkbox-line"><input type="checkbox" name="verified" checked> I confirm the transaction has actually occurred / transfer is verified</label>';
  openModal('Record income or expenditure',body,'Save transaction',async function(fd){
   const method=fval(fd,'payment_method'),verified=fd.get('verified')==='on';
